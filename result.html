@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎯 Prediction Result</h1>
+
+    <h2>Your predicted performance is:</h2>
+
+    <div class="result">
+        {{ prediction }}
+    </div>
+
+    <p>
+        Prediction confidence:
+        <strong>{{ confidence }}%</strong>
+    </p>
+
+    {% if prediction == "Good" %}
+
+        <p class="good">
+            Excellent! Keep up the good work! 👍
+        </p>
+
+    {% elif prediction == "Average" %}
+
+        <p class="average">
+            Your performance is average.
+            Try to improve your attendance, study time and marks.
+        </p>
+
+    {% else %}
+
+        <p class="poor">
+            You may need to focus more on your studies and attendance.
+        </p>
+
+    {% endif %}
+
+    <a href="/">
+        <button>Predict Again</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>
